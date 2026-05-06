@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A bottled water product variation",
+      "type": "object",
+      "properties": {
+        "name_en": { "type": "string" },
+        "name_bn": { "type": "string" },
+        "size": { "type": "string" },
+        "price": { "type": "number" },
+        "image": { "type": "string" },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["name_en", "name_bn", "size", "price", "active"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order details",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "items": { "type": "array" },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"] },
+        "createdAt": { "format": "date-time", "type": "string" },
+        "updatedAt": { "format": "date-time", "type": "string" }
+      },
+      "required": ["customerName", "phone", "address", "items", "totalPrice", "status", "createdAt"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global website and business settings",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address_en": { "type": "string" },
+        "address_bn": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "bannerImage": { "type": "string" }
+      }
+    },
+    "PromoCode": {
+      "title": "Promo Code",
+      "description": "Discount code for orders",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "type": { "type": "string", "enum": ["percentage", "fixed"] },
+        "value": { "type": "number" },
+        "active": { "type": "boolean" },
+        "description": { "type": "string" }
+      },
+      "required": ["code", "type", "value", "active"]
+    }
+  },
+  "firestore": {
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Store for products"
+    },
+    "promoCodes/{promoId}": {
+      "schema": "PromoCode",
+      "description": "Store for discount codes"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "Store for customer orders"
+    },
+    "settings/global": {
+      "schema": "Settings",
+      "description": "Global settings document"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny - keep this as a safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Products - Publicly readable, admin writable
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if true; // In production, this should be restricted to authenticated admins
+    }
+
+    // Promo Codes - Publicly readable, admin writable
+    match /promoCodes/{promoId} {
+      allow read: if true;
+      allow write: if true; // In production, this should be restricted to authenticated admins
+    }
+
+    // Settings - Publicly readable, admin writable
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if true; // In production, this should be restricted to authenticated admins
+    }
+
+    // Orders - Custom access: Public can create, Admin can read/manage
+    match /orders/{orderId} {
+      allow create: if true;
+      allow read, update, delete: if true; // In production, this should be restricted to authenticated admins
+    }
+  }
+}
